@@ -9,11 +9,13 @@ Archetype's data model is built around the distinctions a manuscript scholar act
 
 The manuscript layer deliberately splits one physical book into several records:
 
-- A **Historical Item** is the intellectual object — a charter, a codex — with its type, language, support (hair type), and a scholarly **date**. Dates are shared lookup rows carrying numeric weight bounds, so uncertain datings like "1150×1200" still sort correctly, and can hold multiple competing **date assessments** with dating notes.
+- A **Historical Item** is the intellectual object — a charter, a codex — with its type, language, support (hair type), and a scholarly **date**. Dates are shared lookup rows carrying numeric weight bounds, so uncertain datings like "1150×1200" still sort correctly, and an item can list several **probable dates** beside its date, with dating notes.
 - A **Current Item** is where a witness physically lives now: a **Repository** plus a shelfmark. The same intellectual text can survive in several current items, and a book can be broken across repositories.
 - An **Item Part** bridges the two. It is the working unit palaeographers annotate — a coherent portion of a historical item, located at a locus within its current item. This lets composite manuscripts and dismembered charters be modelled honestly.
 
 Each item part holds **Item Images**, which reference the page image through an IIIF identifier rather than storing pixels. An image can be moved to another item part from the backoffice, unless it already carries hand attributions (a hand belongs to one part). Scholarly apparatus — catalogue numbers keyed to bibliographic sources, and full descriptions transcribed from those catalogues — attaches at the historical-item level. Each item part can also carry a structured **TEI msDesc** description, stored as one fragment per area (`msIdentifier`, `msContents`, `physDesc`, `history`), each with its own *published* flag so a half-written description never goes public.
+
+A **Text** is a named work with its own dating. It can be placed in any number of item parts, each time with the date of that copy and its locus, and the manuscript page lists these under *Contents*.
 
 ## Scribes, hands, and scripts
 

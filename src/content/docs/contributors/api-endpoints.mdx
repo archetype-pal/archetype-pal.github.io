@@ -80,6 +80,8 @@ Mounted under `/api/v1/search/`. `{index}` is a hyphenated index segment; the re
 These superuser-only routes back the backoffice; the schema documents them in full.
 
 - `manuscripts/management/item-images/` — create, edit and delete images. Changing `item_part` moves the image to another manuscript part; this is refused while the image has hand attributions (annotations with a hand, or linked hands). The list also accepts `?has_text=`, `?has_transcription=`, `?has_translation=`.
+- `manuscripts/management/texts/` and `manuscripts/management/text-item-parts/` — named texts, and their place in an item part (`text`, `item_part`, `copy_date`, `locus`). A text in use cannot be deleted (409).
+- `media/management/comments/email-setting/` — `GET` or `PATCH` `email_enabled` for yourself, or for another user with `?user=<id>`.
 - `uploads/sessions/` — chunked image upload: `POST` a session (`item_part`, `filename`, `size`, optional `locus`, `tags`, `subfolder`), `PUT` each chunk to `sessions/{id}/chunks/{n}/`, then `POST sessions/{id}/finalize/` and poll `GET sessions/{id}/`. Accepts `.tif`, `.tiff`, `.jpg`, `.jpeg`, `.png`, `.jp2`.
 - `site-labels/` and `app-settings/` accept `PUT` from a superuser.
 

@@ -9,9 +9,10 @@ Archetype ships as an empty platform: the code knows how to search, view, and an
 
 The domain lives in `api/apps/manuscripts`, `scribes`, `symbols_structure`, `annotations`, and `publications`. The manuscript spine is a chain of records, each a Django model:
 
-- **`HistoricalItem`** — the intellectual object (a charter, a codex), with `CatalogueNumber`, `HistoricalItemDescription`, and a date assessment.
+- **`HistoricalItem`** — the intellectual object (a charter, a codex), with `CatalogueNumber`, `HistoricalItemDescription`, a date, probable dates and dating notes.
 - **`CurrentItem`** — the physical shelfmark, held by a **`Repository`**.
 - **`ItemPart`** — a part of a historical item as it survives in a current item (the join between the two, and what most search results key on).
+- **`Text`** — a named work, placed in item parts through **`TextItemPart`** with a copy date and a locus.
 - **`ItemImage`** — one photographed surface (folio/page) of an item part; its `image` is an `IIIFField`.
 - **`ImageText`** — a `Transcription` or `Translation` attached to an `ItemImage`, stored as TEI in `content`, with an editorial `status` (`Draft`/`Review`/`Live`/`Reviewed`). One row per `(item_image, type)`.
 
