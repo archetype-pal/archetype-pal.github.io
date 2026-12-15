@@ -45,7 +45,7 @@ Mounted at `/api/v1/`.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `manuscripts/graphs/` | Read-only list of graphs (annotated glyph instances); unpaginated, filter with `?item_image=`, `?annotation_type=`, `?hand=`, `?allograph=`, `?id__in=`. |
+| GET | `manuscripts/graphs/` | Read-only list of graphs (annotated glyph instances). Filter with `?item_image=`, `?annotation_type=`, `?hand=`, `?allograph=`, `?id__in=`. Paginated, except that `item_image`, `hand` and `id__in` return the whole list as a plain array. |
 | GET | `manuscripts/graphs/{id}/` | Retrieve one graph with its region geometry. |
 | POST/PATCH/DELETE | `annotations/graphs/` | Annotator write surface (auth required; no GET). |
 

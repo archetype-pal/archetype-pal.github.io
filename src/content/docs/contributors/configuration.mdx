@@ -9,14 +9,13 @@ New to this? Start with the [Run it locally](/contributors/local-setup/), then c
 
 ## Frontend (`frontend/.env`)
 
-The frontend validates its required variables at build and startup (`lib/env.ts`, `next.config.mjs`) and **throws on any missing one**, so the app fails fast rather than booting misconfigured. In a production image the `NEXT_PUBLIC_*` values and `CORS_ALLOWED_ORIGINS` are Docker **build args** baked in at build time (`frontend/Dockerfile`), not runtime settings.
+The frontend reads its variables when the server starts (`lib/env.ts`), so one image serves any domain. **If a required one is missing, every page answers 500** and the log names it. In the infrastructure stack, `frontend.env` builds the three public URLs from `DOMAIN`, so you set nothing here.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_URL` | yes | Public (browser-facing) backend base URL. **No trailing slash.** Used for data fetches, media, and API rewrites. |
 | `NEXT_PUBLIC_IIIF_UPSTREAM` | yes | Base URL of the Sipi IIIF image server, proxied via `/iiif-proxy`. Trailing slash is stripped automatically. Behind the infrastructure nginx, use the **bare origin** — never `…/sipi`, or the segment doubles and every image 404s. |
 | `NEXT_PUBLIC_SITE_URL` | yes | Canonical public site URL for metadata, sitemap, and robots. |
-| `CORS_ALLOWED_ORIGINS` | yes | Comma-separated origins allowed on the frontend's own `/api/*` routes. |
 | `INTERNAL_API_URL` | no | Server-only base for SSR / server-component / route-handler fetches. Not a `NEXT_PUBLIC_` var — never reaches the browser. Falls back to `NEXT_PUBLIC_API_URL` when unset. |
 
 ```env
@@ -24,7 +23,6 @@ The frontend validates its required variables at build and startup (`lib/env.ts`
 NEXT_PUBLIC_API_URL=https://api.archetype.example.org
 NEXT_PUBLIC_IIIF_UPSTREAM=https://archetype.example.org
 NEXT_PUBLIC_SITE_URL=https://archetype.example.org
-CORS_ALLOWED_ORIGINS=https://archetype.example.org
 # Server-side fetches: http://api in the infrastructure stack,
 # http://host.docker.internal:8000 for the containerized dev frontend
 # INTERNAL_API_URL=http://api
@@ -100,7 +98,6 @@ MEILISEARCH_API_KEY=<meili-master-key>
 IIIF_HOST=https://archetype.example.org/sipi
 ALLOWED_HOSTS=archetype.example.org,api
 INTERNAL_API_URL=http://api
-NEXT_PUBLIC_API_URL=https://archetype.example.org
 ```
 
 > After changing `IIIF_HOST`, run `just reindex` from `infrastructure/` so stored thumbnail links pick up the new host.
