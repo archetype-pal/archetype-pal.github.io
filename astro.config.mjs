@@ -6,6 +6,9 @@ import remarkGfm from 'remark-gfm';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://archetype-pal.github.io',
+	// Starlight 0.43 stopped forcing `:where()` scoping; keep it so custom CSS keeps
+	// its specificity.
+	scopedStyleStrategy: 'where',
 	// Ensure GFM (tables, etc.) is applied in every build environment, not left to
 	// implicit/transitive resolution — which broke tables in the CI/Pages build.
 	markdown: {
