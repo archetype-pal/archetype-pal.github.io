@@ -75,10 +75,13 @@ See [Configuration](/contributors/configuration/) for the full variable referenc
 just pull                   # fetch the pinned GHCR images
 just up-bg                  # start the full stack detached
 just migrate                # resync id sequences, then apply Django migrations
+docker compose exec api python manage.py createsuperuser   # create the first admin account
 just collectstatic          # collect static assets (after every deploy/image bump)
 just setup-upload-storage   # create + chown the upload directories
 just reindex                # create Meilisearch schemas + load documents
 ```
+
+A new site has no accounts. `createsuperuser` prompts for a username, an email address and a password. Once the site is reachable, sign in with them at `/login` and add everyone else in the backoffice, under **User Management**.
 
 `collectstatic` is not optional: with `DEBUG=False`, a missing static manifest makes every DRF endpoint opened in a browser return 500. `setup-upload-storage` creates `storage/uploads_tmp/` and `storage/media/{uploads,carousel,partners,branding}/` owned by the containers' unprivileged `archetype` user; without it, backoffice image, carousel, partner and logo uploads fail.
 
