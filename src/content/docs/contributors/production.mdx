@@ -41,6 +41,7 @@ CORS_ALLOWED_ORIGINS=https://archetype.example.org
 CSRF_TRUSTED_ORIGINS=https://archetype.example.org
 IIIF_HOST=https://archetype.example.org/sipi
 INTERNAL_API_URL=http://api
+SECURE_SSL_REDIRECT=False
 
 POSTGRES_PASSWORD=<db-password>
 DATABASE_URL=postgresql://postgres:<db-password>@postgres:5432/local
@@ -53,7 +54,7 @@ MEILI_MASTER_KEY=<>=16-byte-key>
 MEILISEARCH_API_KEY=<same-as-MEILI_MASTER_KEY>
 ```
 
-`ALLOWED_HOSTS` includes `api` because the frontend's server-side fetches reach Django at `INTERNAL_API_URL=http://api` with `Host: api`. The api reads the Celery and cache URLs from `env_file`, and their defaults carry no Redis password, so set them there.
+`ALLOWED_HOSTS` includes `api` because the frontend's server-side fetches reach Django at `INTERNAL_API_URL=http://api` with `Host: api`. Those calls are plain HTTP, so `SECURE_SSL_REDIRECT=False` stops Django from redirecting them; nginx already sends visitors to HTTPS. The api reads the Celery and cache URLs from `env_file`, and their defaults carry no Redis password, so set them there.
 
 The Postgres credentials, `MEILI_ENV` and `REDIS_PASSWORD` are also Compose **interpolation** variables, so they must be in a `.env` file next to `compose.yaml` as well as in `env_file`. Image pins go in `.env` too.
 
@@ -75,10 +76,13 @@ See [Configuration](/contributors/configuration/) for the full variable referenc
 just pull                   # fetch the pinned GHCR images
 just up-bg                  # start the full stack detached
 just migrate                # resync id sequences, then apply Django migrations
+docker compose exec api python manage.py createsuperuser   # create the first admin account
 just collectstatic          # collect static assets (after every deploy/image bump)
 just setup-upload-storage   # create + chown the upload directories
 just reindex                # create Meilisearch schemas + load documents
 ```
+
+A new site has no accounts. `createsuperuser` prompts for a username, an email address and a password. Once the site is reachable, sign in with them at `/login` and add everyone else in the backoffice, under **User Management**.
 
 `collectstatic` is not optional: with `DEBUG=False`, a missing static manifest makes every DRF endpoint opened in a browser return 500. `setup-upload-storage` creates `storage/uploads_tmp/` and `storage/media/{uploads,carousel,partners,branding}/` owned by the containers' unprivileged `archetype` user; without it, backoffice image, carousel, partner and logo uploads fail.
 
@@ -99,7 +103,7 @@ docker compose restart nginx     # load the new cert
 
 ### Alternative: Cloudflare Tunnel
 
-The beta host publishes no web ports at all. Two overlays replace TLS-at-nginx with a Cloudflare Tunnel: `compose.tunnel.yaml` switches nginx to plain HTTP (`nginx.tunnel.conf`), and `compose.cloudflared.yaml` adds a `cloudflared` container that reaches `nginx:80` over the Compose network and drops nginx's host ports. Select them with `COMPOSE_FILE=compose.yaml:compose.tunnel.yaml:compose.cloudflared.yaml` in `.env` (plus `CLOUDFLARE_TUNNEL_ID` and `CLOUDFLARE_CREDENTIALS_FILE`), and every `just` recipe picks them up. Set `SECURE_SSL_REDIRECT=False` in `env_file`, since TLS ends at Cloudflare. The full host build is in `infrastructure/docs/beta-deployment.md`.
+The beta host publishes no web ports at all. Two overlays replace TLS-at-nginx with a Cloudflare Tunnel: `compose.tunnel.yaml` switches nginx to plain HTTP (`nginx.tunnel.conf`), and `compose.cloudflared.yaml` adds a `cloudflared` container that reaches `nginx:80` over the Compose network and drops nginx's host ports. Select them with `COMPOSE_FILE=compose.yaml:compose.tunnel.yaml:compose.cloudflared.yaml` in `.env` (plus `CLOUDFLARE_TUNNEL_ID` and `CLOUDFLARE_CREDENTIALS_FILE`), and every `just` recipe picks them up. The full host build is in `infrastructure/docs/beta-deployment.md`.
 
 ## Backups
 
