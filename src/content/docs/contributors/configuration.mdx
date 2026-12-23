@@ -53,7 +53,7 @@ Django reads config via `django-environ` in `api/config/settings.py`. Create the
 | `CACHE_URL` | `redis://redis:6379/1` | Redis cache backing the search-reindex lock. |
 | `DRF_THROTTLE_ANON_RATE` / `DRF_THROTTLE_USER_RATE` | `3000/hour` / `30000/hour` | DRF rate limits. |
 | `SEARCH_AUTO_SYNC` | `True` | Push each model change to the search indexes. Set `false` to pause during bulk imports, then `just reindex`. |
-| `SECURE_SSL_REDIRECT` | `True` | HTTPS redirect when `DEBUG` is off. Set `False` when TLS ends upstream (e.g. Cloudflare Tunnel). |
+| `SECURE_SSL_REDIRECT` | `True` | HTTPS redirect when `DEBUG` is off. Set `False` in the infrastructure stack: nginx or Cloudflare already sends visitors to HTTPS, and the frontend calls `http://api` over plain HTTP. |
 
 Dataset vocabulary choices (`HISTORICAL_ITEM_TYPES`, `HISTORICAL_ITEM_HAIR_TYPES`, `REPOSITORY_TYPES`, `CHARACTER_ITEM_TYPES`) and `SITE_NAME` are also set here, as comma-separated lists. Model display labels are not env vars: superusers edit them in the backoffice, and they are stored in the database.
 
@@ -98,6 +98,7 @@ MEILISEARCH_API_KEY=<meili-master-key>
 IIIF_HOST=https://archetype.example.org/sipi
 ALLOWED_HOSTS=archetype.example.org,api
 INTERNAL_API_URL=http://api
+SECURE_SSL_REDIRECT=False
 ```
 
 > After changing `IIIF_HOST`, run `just reindex` from `infrastructure/` so stored thumbnail links pick up the new host.
