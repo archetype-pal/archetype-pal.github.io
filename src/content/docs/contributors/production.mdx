@@ -39,6 +39,7 @@ DOMAIN=archetype.example.org
 ALLOWED_HOSTS=archetype.example.org,api
 CORS_ALLOWED_ORIGINS=https://archetype.example.org
 CSRF_TRUSTED_ORIGINS=https://archetype.example.org
+FRONTEND_URL=https://archetype.example.org
 IIIF_HOST=https://archetype.example.org/sipi
 INTERNAL_API_URL=http://api
 SECURE_SSL_REDIRECT=False
@@ -104,10 +105,9 @@ EMAIL_HOST_PASSWORD=<password>
 DEFAULT_FROM_EMAIL=archetype@example.org
 SERVER_EMAIL=archetype@example.org
 ADMIN_EMAILS=you@example.org
-FRONTEND_URL=https://archetype.example.org
 ```
 
-Links in the emails start with `FRONTEND_URL`; the example file sets it to `http://localhost`.
+Links in the emails start with `FRONTEND_URL`, set [above](#configure-the-environment).
 
 Comment notices go to every active superuser whose account has an email address, unless they turned them off on the backoffice comments page.
 
