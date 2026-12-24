@@ -93,7 +93,7 @@ Upload sessions that never complete leave chunk files in `storage/uploads_tmp/`.
 
 ## Email
 
-A new server sends no email: messages only appear in the logs. To send notices of comments awaiting approval, and error reports to `ADMIN_EMAILS`, set an SMTP server in `env_file` and run `just up-bg`:
+A new server sends no email: messages only appear in the logs. To send notices of comments awaiting approval, and error reports to `ADMIN_EMAILS`, set an SMTP server in `env_file`, then run `just up-bg` and `docker compose restart nginx`:
 
 ```env
 EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
@@ -106,7 +106,9 @@ SERVER_EMAIL=archetype@example.org
 ADMIN_EMAILS=you@example.org
 ```
 
-The connection uses STARTTLS (`EMAIL_USE_TLS=False` turns that off). Check it in the backoffice, under **Sanity Checks**.
+Comment notices go to every active superuser whose account has an email address, unless they turned them off on the backoffice comments page.
+
+The connection uses STARTTLS (`EMAIL_USE_TLS=False` turns that off). To check it, send a test email to `ADMIN_EMAILS` from the backoffice, under **Sanity Checks**.
 
 ## TLS with Let's Encrypt
 

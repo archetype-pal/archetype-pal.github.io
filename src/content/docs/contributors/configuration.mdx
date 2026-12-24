@@ -54,7 +54,7 @@ Django reads config via `django-environ` in `api/config/settings.py`. Create the
 | `DRF_THROTTLE_ANON_RATE` / `DRF_THROTTLE_USER_RATE` | `3000/hour` / `30000/hour` | DRF rate limits. |
 | `SEARCH_AUTO_SYNC` | `True` | Push each model change to the search indexes. Set `false` to pause during bulk imports, then `just reindex`. |
 | `EMAIL_BACKEND` | console | How email is sent. The default only writes messages to the logs; see [Email](/contributors/production/#email). |
-| `ADMIN_EMAILS` | empty | Addresses that get error reports. |
+| `ADMIN_EMAILS` | empty | Comma-separated addresses that get error reports. |
 | `SECURE_SSL_REDIRECT` | `True` | HTTPS redirect when `DEBUG` is off. Set `False` in the infrastructure stack: nginx or Cloudflare already sends visitors to HTTPS, and the frontend calls `http://api` over plain HTTP. |
 
 Dataset vocabulary choices (`HISTORICAL_ITEM_TYPES`, `HISTORICAL_ITEM_HAIR_TYPES`, `REPOSITORY_TYPES`, `CHARACTER_ITEM_TYPES`) and `SITE_NAME` are also set here, as comma-separated lists. Model display labels are not env vars: superusers edit them in the backoffice, and they are stored in the database.
