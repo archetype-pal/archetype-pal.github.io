@@ -74,7 +74,7 @@ See [Configuration](/contributors/configuration/) for the full variable referenc
 
 ```bash
 just pull                   # fetch the pinned GHCR images
-just certbot-first          # first certificate; nginx cannot start without one
+just certbot-first          # first certificate, needed by nginx; point the domain's A record at this host first
 just up-bg                  # start the full stack detached
 just migrate                # resync id sequences, then apply Django migrations
 docker compose exec api python manage.py createsuperuser   # create the first admin account
@@ -104,7 +104,7 @@ docker compose restart nginx     # load the new cert
 
 ### Alternative: Cloudflare Tunnel
 
-The beta host publishes no web ports at all. Two overlays replace TLS-at-nginx with a Cloudflare Tunnel: `compose.tunnel.yaml` switches nginx to plain HTTP (`nginx.tunnel.conf`), and `compose.cloudflared.yaml` adds a `cloudflared` container that reaches `nginx:80` over the Compose network and drops nginx's host ports. Select them with `COMPOSE_FILE=compose.yaml:compose.tunnel.yaml:compose.cloudflared.yaml` in `.env` (plus `CLOUDFLARE_TUNNEL_ID` and `CLOUDFLARE_CREDENTIALS_FILE`), and every `just` recipe picks them up. The full host build is in `infrastructure/docs/beta-deployment.md`.
+The beta host publishes no web ports at all. Two overlays replace TLS-at-nginx with a Cloudflare Tunnel: `compose.tunnel.yaml` switches nginx to plain HTTP (`nginx.tunnel.conf`), and `compose.cloudflared.yaml` adds a `cloudflared` container that reaches `nginx:80` over the Compose network and drops nginx's host ports. Select them with `COMPOSE_FILE=compose.yaml:compose.tunnel.yaml:compose.cloudflared.yaml` in `.env` (plus `CLOUDFLARE_TUNNEL_ID` and `CLOUDFLARE_CREDENTIALS_FILE`), and every `just` recipe picks them up. Skip `just certbot-first`: this setup needs no certificate on the host. The full host build is in `infrastructure/docs/beta-deployment.md`.
 
 ## Backups
 
