@@ -17,12 +17,12 @@ Run Archetype in production as a single Docker Compose stack: nginx terminates T
 | `frontend` | `ghcr.io/archetype-pal/frontend` (`FRONTEND_IMAGE`) | Next.js site | internal `:3000` |
 | `api` | `ghcr.io/archetype-pal/backend` (`BACKEND_IMAGE`) | Django + DRF | internal `:80` |
 | `celery` | `ghcr.io/archetype-pal/backend` (`BACKEND_IMAGE`) | Async task worker (search sync, image-upload ingest) | — |
-| `image_server` | `daschswiss/sipi:v5.0.1` | IIIF image delivery | internal `:1024` |
-| `postgres` | `postgres:18.6-bookworm` (`POSTGRES_IMAGE`) | Application database | internal `:5432` |
-| `meilisearch` | `getmeili/meilisearch:v1.50.0` | Search | internal `:7700` |
-| `redis` | `redis:8.10.1-alpine` | Celery broker/result backend, lock cache | internal `:6379` |
+| `image_server` | `daschswiss/sipi:v11.0.0` | IIIF image delivery | internal `:1024` |
+| `postgres` | `postgres:18.7-bookworm` (`POSTGRES_IMAGE`) | Application database | internal `:5432` |
+| `meilisearch` | `getmeili/meilisearch:v1.60.2` | Search | internal `:7700` |
+| `redis` | `redis:8.12.2-alpine` | Celery broker/result backend, lock cache | internal `:6379` |
 | `pg_backup` | `postgres:18-alpine` | Nightly `pg_dump` sidecar | — |
-| `certbot` | `certbot/certbot:v5.8.0` | Let's Encrypt issuance/renewal | — |
+| `certbot` | `certbot/certbot:v5.12.1` | Let's Encrypt issuance/renewal | — |
 
 Only nginx publishes host ports. Postgres, Meilisearch, Redis, and SIPI are reachable **only** over the internal Compose network — publishing them would expose unauthenticated read/write. nginx (`nginx.conf`) routes `/static` and `/api/v1/` to the API, serves `/media/` straight from the media mount (Django only serves media with `DEBUG` on), sends `/sipi` to the image server (read-only methods, control routes denied), and passes everything else — including the frontend's own `/api/*` route handlers — to the frontend.
 
@@ -74,6 +74,7 @@ See [Configuration](/contributors/configuration/) for the full variable referenc
 
 ```bash
 just pull                   # fetch the pinned GHCR images
+just certbot-first          # first certificate; nginx cannot start without one
 just up-bg                  # start the full stack detached
 just migrate                # resync id sequences, then apply Django migrations
 docker compose exec api python manage.py createsuperuser   # create the first admin account
@@ -92,14 +93,14 @@ Upload sessions that never complete leave chunk files in `storage/uploads_tmp/`.
 
 ## TLS with Let's Encrypt
 
-Point an `A` record for your domain at the host first. nginx serves the ACME challenge from `/.well-known/acme-challenge/`, so it must already be running. Then issue the certificate for the `DOMAIN` in `env_file`:
+Point an `A` record for your domain at the host first. `nginx.conf` reads `certs/live/${DOMAIN}/fullchain.pem` and `privkey.pem`, and nginx does not start without them, so `just certbot-first` gets the first certificate for the `DOMAIN` in `env_file` by answering on port 80 itself, before the stack is up.
+
+Certificates expire after 90 days. Renew through the running nginx, by hand or from a host cron job:
 
 ```bash
 just certbot                     # certonly --webroot for $DOMAIN
 docker compose restart nginx     # load the new cert
 ```
-
-`nginx.conf` already points at `certs/live/${DOMAIN}/fullchain.pem` and `privkey.pem`. Certificates expire after 90 days — re-run `just certbot` and restart nginx, or wire it into a host cron job.
 
 ### Alternative: Cloudflare Tunnel
 
