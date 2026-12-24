@@ -91,6 +91,23 @@ A new site has no accounts. `createsuperuser` prompts for a username, an email a
 
 Upload sessions that never complete leave chunk files in `storage/uploads_tmp/`. Nothing schedules their cleanup; reap them by hand with `docker compose exec api python manage.py cleanup_stale_uploads` (default age `UPLOADS_STALE_AFTER_DAYS`, 7 days).
 
+## Email
+
+A new server sends no email: messages only appear in the logs. To send notices of comments awaiting approval, and error reports to `ADMIN_EMAILS`, set an SMTP server in `env_file` and run `just up-bg`:
+
+```env
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.example.org
+EMAIL_PORT=587
+EMAIL_HOST_USER=<user>
+EMAIL_HOST_PASSWORD=<password>
+DEFAULT_FROM_EMAIL=archetype@example.org
+SERVER_EMAIL=archetype@example.org
+ADMIN_EMAILS=you@example.org
+```
+
+The connection uses STARTTLS (`EMAIL_USE_TLS=False` turns that off). Check it in the backoffice, under **Sanity Checks**.
+
 ## TLS with Let's Encrypt
 
 Point an `A` record for your domain at the host first. `nginx.conf` reads `certs/live/${DOMAIN}/fullchain.pem` and `privkey.pem`, and nginx does not start without them, so `just certbot-first` gets the first certificate for the `DOMAIN` in `env_file` by answering on port 80 itself, before the stack is up.
