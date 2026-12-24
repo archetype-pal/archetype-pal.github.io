@@ -39,6 +39,7 @@ DOMAIN=archetype.example.org
 ALLOWED_HOSTS=archetype.example.org,api
 CORS_ALLOWED_ORIGINS=https://archetype.example.org
 CSRF_TRUSTED_ORIGINS=https://archetype.example.org
+FRONTEND_URL=https://archetype.example.org
 IIIF_HOST=https://archetype.example.org/sipi
 INTERNAL_API_URL=http://api
 SECURE_SSL_REDIRECT=False
@@ -90,6 +91,27 @@ A new site has no accounts. `createsuperuser` prompts for a username, an email a
 `just ps` shows service health; `just logs` follows all logs. The Celery worker (`celery -A config worker`) starts automatically; verify it with `just celery_status`.
 
 Upload sessions that never complete leave chunk files in `storage/uploads_tmp/`. Nothing schedules their cleanup; reap them by hand with `docker compose exec api python manage.py cleanup_stale_uploads` (default age `UPLOADS_STALE_AFTER_DAYS`, 7 days).
+
+## Email
+
+A new server sends no email: messages only appear in the logs. To send notices of comments awaiting approval, and error reports to `ADMIN_EMAILS`, set an SMTP server in `env_file`, then run `just up-bg` and `docker compose restart nginx`:
+
+```env
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.example.org
+EMAIL_PORT=587
+EMAIL_HOST_USER=<user>
+EMAIL_HOST_PASSWORD=<password>
+DEFAULT_FROM_EMAIL=archetype@example.org
+SERVER_EMAIL=archetype@example.org
+ADMIN_EMAILS=you@example.org
+```
+
+Links in the emails start with `FRONTEND_URL`, set [above](#configure-the-environment).
+
+Comment notices go to every active superuser whose account has an email address, unless they turned them off on the backoffice comments page.
+
+The connection uses STARTTLS (`EMAIL_USE_TLS=False` turns that off). To check it, send a test email to `ADMIN_EMAILS` from the backoffice, under **Sanity Checks**.
 
 ## TLS with Let's Encrypt
 
