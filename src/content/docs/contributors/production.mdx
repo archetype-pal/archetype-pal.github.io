@@ -161,10 +161,10 @@ Because pins are immutable, rollback is just reverting them and re-running `just
 
 ### When PostgreSQL gets a new major version
 
-A new major version of PostgreSQL cannot open the old one's data. After you update the `infrastructure` repository to such a version, move the database once, before `just up-bg`:
+A new major version of PostgreSQL cannot open the old one's data, so the database has to be moved once. Read `infrastructure/docs/postgresql-19-upgrade.md` before you update the `infrastructure` repository: some steps, such as `just backup`, only work before the update. Then update it and move the database, before `just up-bg`:
 
 ```bash
-just postgres-upgrade-18-to-19   # stops the site for a few minutes and keeps the old volume
+just postgres-upgrade-18-to-19   # keeps the old volume; the site is down from here until you run `just up-bg`
 ```
 
 `just up-bg`, the other recipes that need the database and `scripts/deploy.sh` stop with a message until this is done. A plain `docker compose up` does not: it starts on a new, empty database, and the site looks empty. Your data is still in the old volume; `infrastructure/docs/postgresql-19-upgrade.md` says how to recover, what to check first, and how to go back. From PostgreSQL 17, follow `infrastructure/docs/postgresql-18-upgrade.md` first.
