@@ -18,10 +18,10 @@ Run Archetype in production as a single Docker Compose stack: nginx terminates T
 | `api` | `ghcr.io/archetype-pal/backend` (`BACKEND_IMAGE`) | Django + DRF | internal `:80` |
 | `celery` | `ghcr.io/archetype-pal/backend` (`BACKEND_IMAGE`) | Async task worker (search sync, image-upload ingest) | — |
 | `image_server` | `daschswiss/sipi:v11.0.0` | IIIF image delivery | internal `:1024` |
-| `postgres` | `postgres:18.7-bookworm` (`POSTGRES_IMAGE`) | Application database | internal `:5432` |
+| `postgres` | `postgres:19.0-bookworm` (`POSTGRES_IMAGE`) | Application database | internal `:5432` |
 | `meilisearch` | `getmeili/meilisearch:v1.60.2` | Search | internal `:7700` |
 | `redis` | `redis:8.12.2-alpine` | Celery broker/result backend, lock cache | internal `:6379` |
-| `pg_backup` | `postgres:18-alpine` | Nightly `pg_dump` sidecar | — |
+| `pg_backup` | `postgres:19-alpine` | Nightly `pg_dump` sidecar | — |
 | `certbot` | `certbot/certbot:v5.12.1` | Let's Encrypt issuance/renewal | — |
 
 Only nginx publishes host ports. Postgres, Meilisearch, Redis, and SIPI are reachable **only** over the internal Compose network — publishing them would expose unauthenticated read/write. nginx (`nginx.conf`) routes `/static` and `/api/v1/` to the API, serves `/media/` straight from the media mount (Django only serves media with `DEBUG` on), sends `/sipi` to the image server (read-only methods, control routes denied), and passes everything else — including the frontend's own `/api/*` route handlers — to the frontend.
@@ -157,7 +157,17 @@ just reindex                   # instead, if the indexed documents changed shape
 
 Re-run `just setup-upload-storage` on upgrades too; it is idempotent and newer releases prepare more directories. nginx keeps proxying to the old container IPs after `api` or `frontend` is recreated (502s) until it is restarted.
 
-Because pins are immutable, rollback is just reverting them and re-running `just up-bg`. Upgrading an existing PostgreSQL 17 volume needs a one-time step — follow `infrastructure/docs/postgresql-18-upgrade.md` (`just postgres-upgrade-17-to-18`) before starting the PG18 stack.
+Because pins are immutable, rollback is just reverting them and re-running `just up-bg`.
+
+### When PostgreSQL gets a new major version
+
+A new major version of PostgreSQL cannot open the old one's data. After you update the `infrastructure` repository to such a version, move the database once, before `just up-bg`:
+
+```bash
+just postgres-upgrade-18-to-19   # stops the site for a few minutes and keeps the old volume
+```
+
+`just up-bg`, the other recipes that need the database and `scripts/deploy.sh` stop with a message until this is done. A plain `docker compose up` does not: it starts on a new, empty database, and the site looks empty. Your data is still in the old volume; `infrastructure/docs/postgresql-19-upgrade.md` says how to recover, what to check first, and how to go back. From PostgreSQL 17, follow `infrastructure/docs/postgresql-18-upgrade.md` first.
 
 ### Continuous deployment (beta)
 
