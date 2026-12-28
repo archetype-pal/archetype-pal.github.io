@@ -63,7 +63,7 @@ export const capabilities: Capability[] = [
     id: 'workflow',
     area: 'Editorial Workflow',
     maturity: 'shipped',
-    summary: 'Moving transcriptions from draft to reviewed to published, with an attributed, dated audit trail and a named reviewer for each text sent to review.',
+    summary: 'Moving transcriptions from draft to reviewed to published, with an attributed, dated audit trail and the option to name a reviewer when a text is sent to review.',
     platform: '/researchers/workflow/',
   },
   {
@@ -93,7 +93,7 @@ export const capabilities: Capability[] = [
   {
     id: 'interop',
     area: 'Interoperability & Standards',
-    maturity: 'in-progress',
+    maturity: 'shipped',
     summary: 'Standards-based export and import so the scholarship is portable and citable.',
     detail: [
       'Export: W3C Web Annotations (JSON-LD), IIIF Presentation 3 manifests with each image\'s copyright notice, IIIF Content Search 2, and TEI that follows the TEI schema.',
@@ -112,7 +112,7 @@ export const capabilities: Capability[] = [
     id: 'own-instance',
     area: 'Your own instance',
     maturity: 'shipped',
-    summary: 'One installation per project, from the same images: a neutral start with no other project\'s words, a site in English, French or German, accounts with self-service, and an importer for Archetype 2 collections.',
+    summary: 'One installation per project, from the same images: a neutral start with no other project\'s words, a site in English, French or German, accounts whose holders manage their own details and password, and an importer for Archetype 2 collections.',
     platform: '/contributors/production/',
   },
   {

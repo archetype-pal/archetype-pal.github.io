@@ -7,9 +7,9 @@ This page lists everything an Archetype site keeps in a visitor's browser, so th
 
 In short:
 
-- **A visitor who only looks around gets nothing.** Opening pages, browsing the search and viewing images stores no cookie and no setting. The one exception is the lightbox page, which creates an empty database when it opens.
+- **A visitor who only looks around gets almost nothing.** Opening pages, browsing the search and viewing images stores no cookie and no setting. There are two exceptions: the lightbox page and a shared workset create an empty database when they open, and a link that contains a search keyword adds it to the search history.
 - **Each entry follows something the visitor does**: choosing a language, searching for a word, collecting an image, signing in.
-- **There is no tracking.** No analytics, no advertising, no identifier that follows a visitor from one visit to the next. Everything except the cookies stays in the browser and is never sent to the server.
+- **There is no tracking.** No analytics, no advertising, and no identifier that follows a visitor from one visit to the next, apart from the cookies that keep a user signed in. What is kept outside the cookies stays in the browser, unless a signed-in user saves their lightbox to the server as a workset.
 
 ## Cookies
 
@@ -18,6 +18,7 @@ In short:
 | `NEXT_LOCALE` | The chosen language: `en`, `fr` or `de` | The visitor picks a language | One year |
 | `archetype_auth_token` | The sign-in. Scripts on the page cannot read it | The visitor signs in | 30 days, or until they sign out |
 | `archetype_session` | A random number, so that open tabs notice a sign-in or sign-out | The visitor signs in | 30 days, or until they sign out |
+| `csrftoken` | A random value that protects forms against forgery | An address of the API is opened directly in the browser. The site's own pages do not set it | One year |
 
 ## Settings and work kept in the browser
 
@@ -50,7 +51,7 @@ These entries are in the browser's local storage. They have no end date: they st
 | Where | Holds | Written when |
 | --- | --- | --- |
 | `archetype_collections` | The visitor's collections of images and annotations | Something is collected |
-| `LightboxDatabase`, a browser database | The lightbox: workspaces, images, notes, drawings, crops and saved sessions | An image is added. Opening the lightbox creates the database, empty |
+| `LightboxDatabase`, a browser database | The lightbox: workspaces, images, notes, drawings, crops and saved sessions | An image is added. Opening the lightbox or a shared workset creates the database, empty |
 | `compare-selection`, in session storage | Up to four manuscripts chosen for comparison | A manuscript is chosen. Gone when the tab is closed |
 
 ### The page itself
@@ -77,6 +78,6 @@ A video in a post is played from `www.youtube-nocookie.com`, YouTube's privacy-e
 
 ## What this page does not cover
 
-A privacy statement also has to say what the **server** keeps: accounts, the names and email addresses of people who comment, and the web server's logs. That depends on how you run the site; see [Production deployment](/contributors/production/).
+A privacy statement also has to say what the **server** keeps: accounts, the names and email addresses of people who comment, the worksets that users save (a public one can be read by anyone with the link, and shows its owner's name), and the web server's logs. That depends on how you run the site; see [Production deployment](/contributors/production/).
 
-Older versions of Archetype stored a few more entries. `archetype_collection` and `lightbox-migration-version` can still be found in the browsers of returning visitors; nothing writes them any more.
+Older versions of Archetype stored a few more entries, and nothing writes them any more. `lightbox-migration-version` and `moa-header-banner-visible` can still be found in the browsers of returning visitors. `archetype_collection` is removed the next time its visitor opens the site.
