@@ -1,0 +1,82 @@
+---
+title: "What a site stores in the browser"
+description: "Every cookie, local storage key and browser database an Archetype site uses, what each holds and when it is written, for writing a privacy statement."
+---
+
+This page lists everything an Archetype site keeps in a visitor's browser, so that whoever runs a site can write its privacy or cookie statement from facts. It covers the software as it ships. If you add analytics, embeds or a proxy that sets its own cookies, list those too.
+
+In short:
+
+- **A visitor who only looks around gets nothing.** Opening pages, browsing the search and viewing images stores no cookie and no setting. The one exception is the lightbox page, which creates an empty database when it opens.
+- **Each entry follows something the visitor does**: choosing a language, searching for a word, collecting an image, signing in.
+- **There is no tracking.** No analytics, no advertising, no identifier that follows a visitor from one visit to the next. Everything except the cookies stays in the browser and is never sent to the server.
+
+## Cookies
+
+| Name | Holds | Written when | Kept for |
+| --- | --- | --- | --- |
+| `NEXT_LOCALE` | The chosen language: `en`, `fr` or `de` | The visitor picks a language | One year |
+| `archetype_auth_token` | The sign-in. Scripts on the page cannot read it | The visitor signs in | 30 days, or until they sign out |
+| `archetype_session` | A random number, so that open tabs notice a sign-in or sign-out | The visitor signs in | 30 days, or until they sign out |
+
+## Settings and work kept in the browser
+
+These entries are in the browser's local storage. They have no end date: they stay until the visitor removes them in the site, or clears the site's data in the browser.
+
+### Search
+
+| Key | Holds | Written when |
+| --- | --- | --- |
+| `search-history` | The last 10 keywords searched | A keyword is searched, or a link with a keyword is opened |
+| `archetype_saved_searches` | Up to 50 searches the visitor saved | A search is saved |
+| `search-view-prefs` | Table, grid or timeline, for each kind of result | The visitor switches the view |
+| `search-filters-sidebar-collapsed` | Whether the filters are folded away | They are folded or unfolded |
+| `search-grid-thumbnail-size` | The size of the pictures in the grid | The size is changed |
+| `search-show-thumbnails` | Whether result tables show pictures | That is switched |
+| `archetype:search-visibility:…` | Which columns and filters are shown, one entry for each kind of result | They are changed |
+
+### Images
+
+| Key | Holds | Written when |
+| --- | --- | --- |
+| `annotationViewerSettings` | The viewer's settings: toolbar, text beside the image, drawing options | A setting is changed |
+| `viewerTextPanelSize`, `viewerTextCardSplit` | The size of the text panel and of the texts in it | They are resized |
+| `viewerFilterPanelSize`, `viewerSettingsPanelSize`, `viewerGalleryDialogSize` | The sizes of three windows in the viewer | They are resized |
+| `annotationsVisible:…` | Whether annotations are shown, one entry for each image | They are hidden or shown |
+| `annotation-gallery-density` | How closely annotations are laid out in lists | That is changed |
+
+### Collection, lightbox and compare
+
+| Where | Holds | Written when |
+| --- | --- | --- |
+| `archetype_collections` | The visitor's collections of images and annotations | Something is collected |
+| `LightboxDatabase`, a browser database | The lightbox: workspaces, images, notes, drawings, crops and saved sessions | An image is added. Opening the lightbox creates the database, empty |
+| `compare-selection`, in session storage | Up to four manuscripts chosen for comparison | A manuscript is chosen. Gone when the tab is closed |
+
+### The page itself
+
+| Key | Holds | Written when |
+| --- | --- | --- |
+| `header-banner-visible` | Whether the title banner is shown | The banner is closed or reopened |
+
+## The backoffice
+
+Only signed-in staff get these.
+
+| Key | Holds |
+| --- | --- |
+| `archetype_autosave_…` | A copy of a page or post being written, so that it survives a closed tab. Removed once it is saved |
+| `backoffice:recent-entities` | The last 15 records opened |
+| `backoffice-upload-breadcrumbs`, and `backoffice-upload-tab-id` in session storage | Image uploads in progress, so that an interrupted one can go on |
+| `backoffice-page-size:…`, `backoffice-subgroup-…` | Rows per page for each table, and which menu groups are open |
+| `archetype:tei-highlight-types` | Which kinds of markup the text editor colours |
+
+## Other sites
+
+A video in a post is played from `www.youtube-nocookie.com`, YouTube's privacy-enhanced player. It is the only outside site a page can embed. Pictures added to a post by address are loaded from wherever they are.
+
+## What this page does not cover
+
+A privacy statement also has to say what the **server** keeps: accounts, the names and email addresses of people who comment, and the web server's logs. That depends on how you run the site; see [Production deployment](/contributors/production/).
+
+Older versions of Archetype stored a few more entries. `archetype_collection` and `lightbox-migration-version` can still be found in the browsers of returning visitors; nothing writes them any more.

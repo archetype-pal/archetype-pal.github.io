@@ -17,7 +17,7 @@ export interface Capability {
   platform?: string;
 }
 
-export const lastVerified = '2026-10-01';
+export const lastVerified = '2026-12-28';
 
 export const maturityMeta: Record<
   Maturity,
@@ -34,7 +34,7 @@ export const capabilities: Capability[] = [
     id: 'search',
     area: 'Search & Browse',
     maturity: 'shipped',
-    summary: 'Faceted search across a whole collection by script, scribe, date, place and text, over purpose-built indexes.',
+    summary: 'Faceted search across a whole collection by script, scribe, date, place and text, over purpose-built indexes, with an advanced search that combines conditions on the catalogue\'s fields.',
     platform: '/researchers/search/',
   },
   {
@@ -49,9 +49,6 @@ export const capabilities: Capability[] = [
     area: 'Annotation & TEI',
     maturity: 'shipped',
     summary: 'Marking up glyphs and scribal features on the image, and linking transcription to the exact region on a TEI model.',
-    detail: [
-      'Follow-ups: a jump to unlinked passages, a confirm step before a drawn link is saved, and an inline @subtype axis in the TEI editor.',
-    ],
     platform: '/researchers/annotation/',
   },
   {
@@ -66,8 +63,7 @@ export const capabilities: Capability[] = [
     id: 'workflow',
     area: 'Editorial Workflow',
     maturity: 'shipped',
-    summary: 'Moving transcriptions from draft to reviewed to published, with an attributed, dated audit trail.',
-    detail: ['Next: a reviewer-assignee picker — the API already records an assignee; only the control to set it is missing.'],
+    summary: 'Moving transcriptions from draft to reviewed to published, with an attributed, dated audit trail and a named reviewer for each text sent to review.',
     platform: '/researchers/workflow/',
   },
   {
@@ -91,7 +87,7 @@ export const capabilities: Capability[] = [
     id: 'collection-admin',
     area: 'Collection management',
     maturity: 'shipped',
-    summary: 'A staff backoffice for the corpus itself: resumable image upload per item part, served as lossless JP2 over IIIF; moving an image to another item part; and per-language site labels for project-specific copy such as the home page.',
+    summary: 'A staff backoffice for the corpus itself: resumable image upload per item part, served as lossless JP2 over IIIF; moving an image to another item part; an editor-set order for a manuscript\'s images; copyright notices per repository; a place list; several probable dates for an item, a hand or a scribe; and per-language site labels for project-specific copy such as the home page.',
     detail: ['Not yet: a sub-folder chooser and semi-automatic bulk assignment of uploads to item parts.'],
   },
   {
@@ -100,11 +96,24 @@ export const capabilities: Capability[] = [
     maturity: 'in-progress',
     summary: 'Standards-based export and import so the scholarship is portable and citable.',
     detail: [
-      'Shipped: W3C Web Annotations (JSON-LD) and IIIF Presentation 3 export; TEI and HTR (PAGE-XML/ALTO) import.',
-      'Next: a reverse W3C-annotation → graph import path.',
-      'Next: a IIIF Collection endpoint spanning multiple manuscripts.',
+      'Export: W3C Web Annotations (JSON-LD), IIIF Presentation 3 manifests with each image\'s copyright notice, IIIF Content Search 2, and TEI that follows the TEI schema.',
+      'Import: TEI and HTR (PAGE-XML/ALTO).',
+      'Not scheduled: importing W3C annotations, and a IIIF Collection endpoint spanning multiple manuscripts.',
     ],
     platform: '/researchers/interoperability/',
+  },
+  {
+    id: 'publications',
+    area: 'Publications & pages',
+    maturity: 'shipped',
+    summary: 'News and blog posts with tags, moderated comments with replies, and a project\'s own pages under any menu heading.',
+  },
+  {
+    id: 'own-instance',
+    area: 'Your own instance',
+    maturity: 'shipped',
+    summary: 'One installation per project, from the same images: a neutral start with no other project\'s words, a site in English, French or German, accounts with self-service, and an importer for Archetype 2 collections.',
+    platform: '/contributors/production/',
   },
   {
     id: 'stats-qc',
