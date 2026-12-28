@@ -83,6 +83,7 @@ export default defineConfig({
 								{ label: 'Production deployment', slug: 'contributors/production' },
 								{ label: 'Configuration', slug: 'contributors/configuration' },
 								{ label: 'Load your own corpus', slug: 'contributors/corpus' },
+								{ label: 'What a site stores in the browser', slug: 'contributors/browser-storage' },
 								{ label: 'Troubleshooting', slug: 'contributors/troubleshooting' },
 							],
 						},
