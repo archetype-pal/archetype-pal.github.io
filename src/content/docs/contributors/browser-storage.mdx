@@ -7,7 +7,7 @@ This page lists everything an Archetype site keeps in a visitor's browser, so th
 
 In short:
 
-- **A visitor who only looks around gets almost nothing.** Opening pages, browsing the search and viewing images stores no cookie and no setting. There are two exceptions: the lightbox page and a shared workset create an empty database when they open, and a link that contains a search keyword adds it to the search history.
+- **A visitor who only looks around gets almost nothing.** Opening pages, browsing the search and viewing images stores no cookie and no setting. There are three exceptions: the lightbox page and a shared workset create an empty database when they open, a link that contains a search keyword adds it to the search history, and a link to a shared comparison keeps that comparison until the tab is closed.
 - **Each entry follows something the visitor does**: choosing a language, searching for a word, collecting an image, signing in.
 - **There is no tracking.** No analytics, no advertising, and no identifier that follows a visitor from one visit to the next, apart from the cookies that keep a user signed in. What is kept outside the cookies stays in the browser, unless a signed-in user saves their lightbox to the server as a workset.
 
@@ -52,7 +52,7 @@ These entries are in the browser's local storage. They have no end date: they st
 | --- | --- | --- |
 | `archetype_collections` | The visitor's collections of images and annotations | Something is collected |
 | `LightboxDatabase`, a browser database | The lightbox: workspaces, images, notes, drawings, crops and saved sessions | An image is added. Opening the lightbox or a shared workset creates the database, empty |
-| `compare-selection`, in session storage | Up to four manuscripts chosen for comparison, with the page and zoom of each | A manuscript is chosen. Gone when the tab is closed |
+| `compare-selection`, in session storage | Up to four manuscripts chosen for comparison, with the page, position and zoom of each | A manuscript is chosen, or a saved or shared comparison is opened. Gone when the tab is closed |
 | `compare-setups` | The comparisons the visitor saved under a name | A comparison is saved |
 
 ### The page itself
